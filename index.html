@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>S2 — Génie des Procédés</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+:root{
+  --teal-50:#E1F5EE;--teal-100:#9FE1CB;--teal-400:#1D9E75;--teal-600:#0F6E56;--teal-800:#085041;
+  --purple-50:#EEEDFE;--purple-100:#CECBF6;--purple-400:#7F77DD;--purple-600:#534AB7;--purple-800:#3C3489;
+  --amber-50:#FAEEDA;--amber-100:#FAC775;--amber-400:#BA7517;--amber-600:#854F0B;
+  --red-50:#FCEBEB;--red-100:#F7C1C1;--red-400:#E24B4A;--red-600:#A32D2D;
+  --gray-50:#F1EFE8;--gray-100:#D3D1C7;--gray-200:#B4B2A9;--gray-400:#888780;
+  --ink:#1a1c22;--ink2:#4a4e5a;--ink3:#8a8f9d;
+  --bg:#f5f6f8;--card:#ffffff;--border:#e9eaed;
+  --r:14px;--r-sm:9px;
+}
+body{background:var(--bg);color:var(--ink);font-family:'Inter',sans-serif;font-size:15px;min-height:100vh;padding-bottom:calc(24px + env(safe-area-inset-bottom,0px))}
+
+nav{
+  background:var(--card);
+  border-bottom:1px solid var(--border);
+  padding:12px 16px;
+  padding-top:calc(12px + env(safe-area-inset-top,0px));
+  display:flex;align-items:center;gap:12px;
+  position:sticky;top:0;z-index:40;
+}
+.nav-icon{
+  width:38px;height:38px;border-radius:10px;
+  background:var(--teal-50);display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;
+}
+.nav-icon svg{width:20px;height:20px;stroke:var(--teal-600);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.nav-t{font-size:14px;font-weight:600;color:var(--ink);line-height:1.2}
+.nav-s{font-size:11px;color:var(--ink3);margin-top:1px}
+
+main{max-width:560px;margin:0 auto;padding:20px 14px}
+
+.hero{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:var(--r);
+  padding:20px;
+  margin-bottom:14px;
+  display:flex;align-items:center;gap:16px;
+}
+.hero-text{flex:1;min-width:0}
+.hero-eyebrow{font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--ink3);margin-bottom:4px}
+.hero-val{font-size:38px;font-weight:600;color:var(--teal-600);line-height:1;transition:color .3s}
+.hero-mention{font-size:12px;font-weight:500;color:var(--ink3);margin-top:5px;transition:color .3s}
+.ring-wrap{position:relative;width:76px;height:76px;flex-shrink:0}
+.ring-wrap svg{width:76px;height:76px;transform:rotate(-90deg)}
+.rb{fill:none;stroke:var(--border);stroke-width:6}
+.rf{fill:none;stroke:var(--teal-400);stroke-width:6;stroke-linecap:round;stroke-dasharray:188.5;stroke-dashoffset:188.5;transition:stroke-dashoffset .5s cubic-bezier(.4,0,.2,1),stroke .3s}
+.ring-pct{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;color:var(--teal-600);transition:color .3s}
+
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px}
+.chip{
+  font-size:10px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;
+  padding:3px 10px;border-radius:20px;
+  background:var(--teal-50);color:var(--teal-600);
+  border:1px solid var(--teal-100);
+}
+.chip.p{background:var(--purple-50);color:var(--purple-600);border-color:var(--purple-100)}
+.chip.a{background:var(--amber-50);color:var(--amber-600);border-color:var(--amber-100)}
+.chip.r{background:var(--red-50);color:var(--red-600);border-color:var(--red-100)}
+
+.sc{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:var(--r);
+  padding:15px 15px 13px;
+  margin-bottom:9px;
+  transition:border-color .2s;
+}
+.sc:focus-within{border-color:var(--teal-100)}
+
+.sc-head{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;margin-bottom:13px}
+.sc-name{font-size:14px;font-weight:600;color:var(--ink);line-height:1.35;flex:1;min-width:0}
+.sc-cr{
+  font-size:10px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;
+  padding:3px 9px;border-radius:20px;flex-shrink:0;margin-top:1px;
+  background:var(--purple-50);color:var(--purple-800);border:1px solid var(--purple-100);
+}
+
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.row3{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.fld{display:flex;flex-direction:column;gap:3px}
+.flabel{font-size:10px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--ink3)}
+
+input[type=number]{
+  background:var(--bg);
+  border:1px solid var(--border);
+  border-radius:var(--r-sm);
+  color:var(--ink);
+  padding:10px 11px;
+  font-size:14px;font-weight:500;font-family:inherit;
+  width:100%;outline:none;
+  -moz-appearance:textfield;
+  transition:border-color .15s,background .15s;
+}
+input[type=number]::-webkit-inner-spin-button{display:none}
+input[type=number]:focus{border-color:var(--teal-400);background:var(--card)}
+input.res{
+  background:var(--teal-50);
+  border-color:var(--teal-100);
+  color:var(--teal-600);
+  font-weight:600;pointer-events:none;
+}
+input::placeholder{color:var(--gray-200);font-weight:400}
+
+.res-row{margin-top:9px}
+.res-row input{max-width:50%}
+
+.bar{height:3px;background:var(--border);border-radius:99px;margin-top:11px;overflow:hidden}
+.bar-f{height:100%;border-radius:99px;background:var(--teal-400);width:0;transition:width .35s ease}
+
+.salawat{
+  font-family:'Tajawal',sans-serif;
+  text-align:center;
+  font-size:14px;line-height:1.8;
+  color:var(--ink3);
+  padding:18px 0 4px;
+}
+
+footer{
+  text-align:center;font-size:11px;color:var(--ink3);
+  padding:14px 16px 20px;
+  border-top:1px solid var(--border);
+  margin-top:10px;
+}
+footer span{color:var(--teal-600);font-weight:500}
+
+@media(max-width:360px){.hero-val{font-size:30px}.row3{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-icon">
+    <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+  </div>
+  <div>
+    <div class="nav-t">Semestre 2 — Génie des Procédés</div>
+    <div class="nav-s">Université Constantine 3</div>
+  </div>
+</nav>
+
+<main>
+
+  <div class="hero">
+    <div class="hero-text">
+      <div class="hero-eyebrow">Moyenne générale · 18 crédits</div>
+      <div class="hero-val" id="tt">—</div>
+      <div class="hero-mention" id="mention">Entrez vos notes pour calculer</div>
+    </div>
+    <div class="ring-wrap">
+      <svg viewBox="0 0 64 64"><circle class="rb" cx="32" cy="32" r="30"/><circle class="rf" id="rfg" cx="32" cy="32" r="30"/></svg>
+      <div class="ring-pct" id="rpct">—</div>
+    </div>
+  </div>
+
+  <div class="chips" id="chips-row" style="display:none">
+    <span class="chip" id="chip-pass">Validé</span>
+    <span class="chip" id="chip-mention"></span>
+  </div>
+
+  <!-- Physique 2 · coef 3 · TD 40% + Ctrl 60% -->
+  <div class="sc">
+    <div class="sc-head"><span class="sc-name">Physique 2</span><span class="sc-cr">3 cr.</span></div>
+    <div class="row2">
+      <div class="fld"><span class="flabel">TD · 40 %</span><input type="number" placeholder="/20" min="0" max="20" step="0.25" oninput="C()" id="cs_td"></div>
+      <div class="fld"><span class="flabel">Contrôle · 60 %</span><input type="number" placeholder="/20" min="0" max="20" step="0.25" oninput="C()" id="cs_ct"></div>
+    </div>
+    <div class="res-row"><div class="fld"><span class="flabel">Moyenne</span><input type="number" class="res" placeholder="—" id="cs_r" readonly></div></div>
+    <div class="bar"><div class="bar-f" id="b_cs"></div></div>
+  </div>
+
+  <!-- Thermo · coef 3 · TD 40% + Ctrl 60% -->
+  <div class="sc">
+    <div class="sc-head"><span class="sc-name">Thermo</span><span class="sc-cr">3 cr.</span></div>
+    <div class="row2">
+      <div class="fld"><span class="flabel">TD · 40 %</span><input type="number" placeholder="/20" min="0" max="20" step="0.25" oninput="C()" id="ef_td"></div>
+      <div class="fld"><span class="flabel">Contrôle · 60 %</span><input type="number" placeholder="/20" min="0" max="20" step="0.25" oninput="C()" id="ef_ct"></div>
+    </div>
+    <div class="res-row"><div class="fld"><span class="flabel">Moyenne</span><input type="number" class="res" placeholder="—" id="ef_r" readonly></div></div>
+    <div class="bar"><div class="bar-f" id="b_ef"></div></div>
+  </div>
+
+  <!-- Analyse 2 · coef 3 · TD 40% + Ctrl 60% -->
+  <div class="sc">
+    <div class="sc-head"><span class="sc-name">Analyse 2</span><span class="sc-cr">3 cr.</span></div>
+    <div class="row2">
+      <div class="fld"><span class="flabel">TD · 40 %</span><input type="number" placeholder="/20" min="0" max="20" step="0.25" oninput="C()" id="cm_td"></div>
+      <div class="fld"><span class="flabel">Contrôle · 60 %</span><input type="number" placeholder="/20" min="0" max="20" step="0.25" oninput="C()" id="cm_ct"></div>
+    </div>
+    <div class="res-row"><div class="fld"><span class="flabel">Moyenne</span><input type="number" class="res" placeholder="—" id="cm_r" readonly></div></div>
+    <div class="bar"><div class="bar-f" id="b_cm"></div></div>
+  </div>
+
+  <!-- Algèbre 2 · coef 2 · TD 40% + Ctrl 60% -->
+  <div class="sc">
+    <div class="sc-head"><span class="sc-name">Algèbre 2</span><span class="sc-cr">2 cr.</span></div>
+    <div class="row2">
+      <div class="fld"><span class="flabel">TD · 40 %</span><input type="number" placeholder="/20" min="0" max="20" step="0.25" oninput="C()" id="an_tp"></div>
+      <div class="fld"><span class="flabel">Contrôle · 60 %</span><input type="number" placeholder="/20" min="0" max="20" step="0.25" oninput="C()" id="an_ct"></div>
+    </div>
+    <div class="res-row"><div class="fld"><span class="flabel">Moyenne</span><input type="number" class="res" placeholder="—" id="an_r" readonly></div></div>
+    <div class="bar"><div class="bar-f" id="b_an"></div></div>
+  </div>
+
+  <!-- Info · coef 2 · Ctrl 100% -->
+  <div class="sc">
+    <div class="sc-head"><span class="sc-name">Info</span><span class="sc-cr">2 cr.</span></div>
+    <div class="row2">
+      <div class="fld"><span class="flabel">Contrôle · 100 %</span><input type="number" placeholder="/20" min="0" max="20" step="0.25" oninput="C()" id="mm_ct"></div>
+    </div>
+    <div class="res-row"><div class="fld"><span class="flabel">Moyenne</span><input type="number" class="res" placeholder="—" id="mm_r" readonly></div></div>
+    <div class="bar"><div class="bar-f" id="b_mm"></div></div>
+  </div>
+
+  <!-- LLOS · coef 2 · TP 40% + Ctrl 60% -->
+  <div class="sc">
+    <div class="sc-head"><span class="sc-name">LLOS</span><span class="sc-cr">2 cr.</span></div>
+    <div class="row2">
+      <div class="fld"><span class="flabel">TP · 40 %</span><input type="number" placeholder="/20" min="0" max="20" step="0.25" oninput="C()" id="com_td"></div>
+      <div class="fld"><span class="flabel">Contrôle · 60 %</span><input type="number" placeholder="/20" min="0" max="20" step="0.25" oninput="C()" id="com_ct"></div>
+    </div>
+    <div class="res-row"><div class="fld"><span class="flabel">Moyenne</span><input type="number" class="res" placeholder="—" id="com_r" readonly></div></div>
+    <div class="bar"><div class="bar-f" id="b_com"></div></div>
+  </div>
+
+  <!-- TP Physique · coef 1 · TP 100% -->
+  <div class="sc">
+    <div class="sc-head"><span class="sc-name">TP Physique</span><span class="sc-cr">1 cr.</span></div>
+    <div class="row3">
+      <div class="fld"><span class="flabel">TP · 100 %</span><input type="number" placeholder="/20" min="0" max="20" step="0.25" oninput="C()" id="cho_tp"></div>
+    </div>
+    <div class="row2" style="margin-top:9px">
+      <div class="fld"><span class="flabel">Moyenne</span><input type="number" class="res" placeholder="—" id="cho_r" readonly></div>
+    </div>
+    <div class="bar"><div class="bar-f" id="b_cho"></div></div>
+  </div>
+
+  <!-- TP Info · coef 1 · TP 100% -->
+  <div class="sc">
+    <div class="sc-head"><span class="sc-name">TP Info</span><span class="sc-cr">1 cr.</span></div>
+    <div class="row3">
+      <div class="fld"><span class="flabel">TP · 100 %</span><input type="number" placeholder="/20" min="0" max="20" step="0.25" oninput="C()" id="mf_tp"></div>
+    </div>
+    <div class="row2" style="margin-top:9px">
+      <div class="fld"><span class="flabel">Moyenne</span><input type="number" class="res" placeholder="—" id="mf_r" readonly></div>
+    </div>
+    <div class="bar"><div class="bar-f" id="b_mf"></div></div>
+  </div>
+
+  <!-- TP Thermo · coef 1 · TP 100% -->
+  <div class="sc">
+    <div class="sc-head"><span class="sc-name">TP Thermo</span><span class="sc-cr">1 cr.</span></div>
+    <div class="row2">
+      <div class="fld"><span class="flabel">TP · 100 %</span><input type="number" placeholder="/20" min="0" max="20" step="0.25" oninput="C()" id="cao_tp"></div>
+    </div>
+    <div class="res-row"><div class="fld"><span class="flabel">Moyenne</span><input type="number" class="res" placeholder="—" id="cao_r" readonly></div></div>
+    <div class="bar"><div class="bar-f" id="b_cao"></div></div>
+  </div>
+
+  <div class="salawat">اللهم صل وسلم وبارك على نبينا وحبيبنا محمد ﷺ</div>
+</main>
+
+<footer>Faculté de Génie des Procédés &nbsp;·&nbsp; <span>Université Constantine 3</span> &nbsp;·&nbsp; by <span>Taki.dev</span></footer>
+
+<script>
+function g(id){
+  var el=document.getElementById(id);
+  if(!el)return 0;
+  var v=parseFloat(el.value);
+  return isNaN(v)?0:Math.min(20,Math.max(0,v));
+}
+function sv(id,v){var el=document.getElementById(id);if(el)el.value=Math.round(v*100)/100}
+function pb(id,v){var el=document.getElementById('b_'+id);if(el)el.style.width=Math.min(100,(v/20)*100)+'%'}
+
+function C(){
+  // Physique 2 · coef 3 · TD*0.4 + Ctrl*0.6
+  var cs = g('cs_td')*0.4 + g('cs_ct')*0.6;
+  sv('cs_r', cs); pb('cs', cs);
+
+  // Thermo · coef 3 · TD*0.4 + Ctrl*0.6
+  var ef = g('ef_td')*0.4 + g('ef_ct')*0.6;
+  sv('ef_r', ef); pb('ef', ef);
+
+  // Analyse 2 · coef 3 · TD*0.4 + Ctrl*0.6
+  var cm = g('cm_td')*0.4 + g('cm_ct')*0.6;
+  sv('cm_r', cm); pb('cm', cm);
+
+  // Algèbre 2 · coef 2 · TD*0.4 + Ctrl*0.6
+  var an = g('an_tp')*0.4 + g('an_ct')*0.6;
+  sv('an_r', an); pb('an', an);
+
+  // Info · coef 2 · Ctrl*1.0
+  var mm = g('mm_ct');
+  sv('mm_r', mm); pb('mm', mm);
+
+  // LLOS · coef 2 · TP*0.4 + Ctrl*0.6
+  var com = g('com_td')*0.4 + g('com_ct')*0.6;
+  sv('com_r', com); pb('com', com);
+
+  // TP Physique · coef 1 · TP*1.0
+  var cho = g('cho_tp');
+  sv('cho_r', cho); pb('cho', cho);
+
+  // TP Info · coef 1 · TP*1.0
+  var mf = g('mf_tp');
+  sv('mf_r', mf); pb('mf', mf);
+
+  // TP Thermo · coef 1 · TP*1.0
+  var cao = g('cao_tp');
+  sv('cao_r', cao); pb('cao', cao);
+
+  // Moyenne générale pondérée · total = 18 crédits
+  // Physique2=3, Thermo=3, Analyse2=3, Algèbre2=2, Info=2, LLOS=2, TPphy=1, TPinfo=1, TPthermo=1
+  var moy = (3*cs + 3*ef + 3*cm + 2*an + 2*mm + 2*com + 1*cho + 1*mf + 1*cao) / 18;
+  moy = Math.round(moy * 100) / 100;
+
+  document.getElementById('tt').textContent = moy.toFixed(2) + ' / 20';
+  var pct = Math.round((moy/20)*100);
+  document.getElementById('rpct').textContent = pct + '%';
+  document.getElementById('rfg').style.strokeDashoffset = 188.5 - (moy/20)*188.5;
+
+  var tc, rc, mc, bc, mention, passText;
+  if(moy>=16)     {tc='#0F6E56';rc='#1D9E75';mc='#0F6E56';bc='p';mention='Très bien'; passText='Admis'}
+  else if(moy>=14){tc='#0F6E56';rc='#1D9E75';mc='#0F6E56';bc='p';mention='Bien';       passText='Admis'}
+  else if(moy>=12){tc='#534AB7';rc='#7F77DD';mc='#534AB7';bc='p';mention='Assez bien'; passText='Admis'}
+  else if(moy>=10){tc='#854F0B';rc='#BA7517';mc='#854F0B';bc='a';mention='Passable';   passText='Admis'}
+  else            {tc='#A32D2D';rc='#E24B4A';mc='#A32D2D';bc='r';mention='Insuffisant';passText='Non admis'}
+
+  document.getElementById('tt').style.color = tc;
+  document.getElementById('rfg').style.stroke = rc;
+  document.getElementById('rpct').style.color = tc;
+
+  var mEl = document.getElementById('mention');
+  mEl.textContent = mention;
+  mEl.style.color = mc;
+
+  var chips = document.getElementById('chips-row');
+  chips.style.display = 'flex';
+  var cp = document.getElementById('chip-pass');
+  var cm2 = document.getElementById('chip-mention');
+  cp.textContent = passText;
+  cp.className = 'chip ' + (moy>=10 ? 'p' : 'r');
+  cm2.textContent = mention;
+  cm2.className = 'chip ' + bc;
+}
+</script>
+</body>
+</html>
